@@ -343,6 +343,9 @@ export const Navbar: React.FC = () => {
             <Link to="/products?category=Sports" className="hover:text-terracotta-600">
               Sports
             </Link>
+            <Link to="/products?category=Swimwear" className="hover:text-terracotta-600">
+              Swimwear &amp; Bikinis
+            </Link>
             <Link to="/products?category=Footwear" className="hover:text-terracotta-600">
               Footwear
             </Link>

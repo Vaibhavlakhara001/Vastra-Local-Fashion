@@ -14,6 +14,7 @@ import {
 import { ProductCard } from '../components/ProductCard';
 import { ShopCard } from '../components/ShopCard';
 import { SmartImage } from '../components/SmartImage';
+import { StoreExplorerTabs } from '../components/StoreExplorerTabs';
 import { useMarketplace } from '../context/MarketplaceContext';
 
 export const HomePage: React.FC = () => {
@@ -81,6 +82,12 @@ export const HomePage: React.FC = () => {
       sub: 'Handloom, Chikankari & Trousseau',
       link: '/products?category=Ethnic',
       img: 'https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=600&q=80',
+    },
+    {
+      label: 'Swimwear & Bikinis',
+      sub: 'All Bikini Styles (XS–XXL)',
+      link: '/products?category=Swimwear',
+      img: 'https://images.unsplash.com/photo-1590439471364-192aa70c0b53?auto=format&fit=crop&w=600&q=80',
     },
   ];
 
@@ -221,7 +228,7 @@ export const HomePage: React.FC = () => {
           </Link>
         </div>
 
-        <div className="mt-7 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-7 grid grid-cols-2 gap-4 md:grid-cols-4 lg:grid-cols-7">
           {categoryTiles.map((tile) => (
             <Link
               key={tile.label}
@@ -244,6 +251,9 @@ export const HomePage: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* Dedicated Tab Per Store */}
+      <StoreExplorerTabs respectSelectedCity />
 
       {/* Featured Clothing Stores */}
       <section className="border-y border-cream-200 bg-white py-14">

@@ -32,7 +32,7 @@ import {
 } from '../types/marketplace';
 import { generateId, getProductTotalStock } from '../utils/helpers';
 
-const STORAGE_KEY = 'vastra_marketplace_state_v1';
+const STORAGE_KEY = 'vastra_marketplace_state_v2';
 
 interface ToastMessage {
   id: string;

@@ -9,6 +9,7 @@ const ALL_CATEGORIES: ClothingCategory[] = [
   'Casual',
   'Western',
   'Sports',
+  'Swimwear',
   'Footwear',
   'Accessories',
 ];

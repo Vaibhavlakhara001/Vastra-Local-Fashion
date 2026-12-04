@@ -573,6 +573,12 @@ export const ProductDetailPage: React.FC = () => {
               </thead>
               <tbody className="divide-y divide-cream-200">
                 <tr>
+                  <td className="p-2 font-bold">XS</td>
+                  <td className="p-2">32–34 in</td>
+                  <td className="p-2">26–28 in</td>
+                  <td className="p-2">26 in</td>
+                </tr>
+                <tr>
                   <td className="p-2 font-bold">S</td>
                   <td className="p-2">36–38 in</td>
                   <td className="p-2">30–31 in</td>

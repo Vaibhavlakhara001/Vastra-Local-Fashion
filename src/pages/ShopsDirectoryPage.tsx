@@ -9,8 +9,10 @@ import {
   Navigation,
   Search,
   Star,
+  Store,
 } from 'lucide-react';
 import { ShopCard } from '../components/ShopCard';
+import { StoreExplorerTabs } from '../components/StoreExplorerTabs';
 import { useMarketplace } from '../context/MarketplaceContext';
 import { ClothingCategory } from '../types/marketplace';
 import { calculateDistanceKm, getGoogleMapsUrl } from '../utils/helpers';
@@ -20,6 +22,7 @@ const CATEGORIES: ClothingCategory[] = [
   'Casual',
   'Western',
   'Sports',
+  'Swimwear',
   'Footwear',
   'Accessories',
 ];
@@ -41,7 +44,7 @@ export const ShopsDirectoryPage: React.FC = () => {
   const [priceTier, setPriceTier] = useState<string>('All');
   const [minRating, setMinRating] = useState<number>(0);
   const [onlineOnly, setOnlineOnly] = useState(false);
-  const [viewMode, setViewMode] = useState<'grid' | 'list' | 'map'>('grid');
+  const [viewMode, setViewMode] = useState<'grid' | 'list' | 'map' | 'tabs'>('tabs');
   const [selectedMapShopId, setSelectedMapShopId] = useState<string | null>(null);
 
   const verifiedShops = useMemo(
@@ -135,6 +138,17 @@ export const ShopsDirectoryPage: React.FC = () => {
           </button>
 
           <div className="inline-flex rounded-full border border-cream-300 bg-white p-1">
+            <button
+              type="button"
+              onClick={() => setViewMode('tabs')}
+              className={`inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-xs font-semibold transition ${
+                viewMode === 'tabs'
+                  ? 'bg-terracotta-600 text-white'
+                  : 'text-charcoal-700 hover:text-charcoal-900'
+              }`}
+            >
+              <Store className="h-3.5 w-3.5" /> Store Tabs
+            </button>
             <button
               type="button"
               onClick={() => setViewMode('grid')}
@@ -303,6 +317,14 @@ export const ShopsDirectoryPage: React.FC = () => {
           >
             Show Shops Across All Cities
           </button>
+        </div>
+      ) : viewMode === 'tabs' ? (
+        <div className="-mx-4 sm:-mx-6">
+          <StoreExplorerTabs
+            title="Every Store in Its Own Tab"
+            subtitle="Switch between every local clothing shop tab below to inspect its collection, sizes, and store visit options."
+            respectSelectedCity
+          />
         </div>
       ) : viewMode === 'map' ? (
         <div className="mt-6 grid gap-6 lg:grid-cols-12">

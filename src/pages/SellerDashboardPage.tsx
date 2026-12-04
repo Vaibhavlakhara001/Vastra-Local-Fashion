@@ -388,6 +388,7 @@ export const SellerDashboardPage: React.FC = () => {
                 <option value="Casual">Category: Casual</option>
                 <option value="Western">Category: Western</option>
                 <option value="Sports">Category: Sports</option>
+                <option value="Swimwear">Category: Swimwear &amp; Bikinis</option>
                 <option value="Footwear">Category: Footwear</option>
                 <option value="Accessories">Category: Accessories</option>
               </select>

@@ -104,8 +104,43 @@ export const ShopProfilePage: React.FC = () => {
     setRevComment('');
   };
 
+  const verifiedStores = useMemo(
+    () => state.shops.filter((s) => s.verificationStatus === 'verified'),
+    [state.shops]
+  );
+
   return (
     <div className="bg-cream-50">
+      {/* Top Every-Store Tab Switcher */}
+      <div className="border-b border-cream-200 bg-white">
+        <div className="mx-auto flex max-w-7xl items-center gap-2 overflow-x-auto px-4 py-2.5 sm:px-6">
+          <span className="shrink-0 text-[11px] font-bold uppercase tracking-wider text-charcoal-700">
+            Store Tabs:
+          </span>
+          {verifiedStores.map((st) => {
+            const active = st.id === shop.id;
+            return (
+              <Link
+                key={st.id}
+                to={`/shops/${st.id}`}
+                className={`flex shrink-0 items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition ${
+                  active
+                    ? 'border-terracotta-600 bg-charcoal-900 text-white'
+                    : 'border-cream-200 bg-cream-50 text-charcoal-800 hover:border-terracotta-400'
+                }`}
+              >
+                <img
+                  src={st.logoUrl}
+                  alt={st.name}
+                  className="h-4 w-4 rounded-full object-cover"
+                />
+                <span>{st.name}</span>
+              </Link>
+            );
+          })}
+        </div>
+      </div>
+
       {/* Shop Banner */}
       <div className="relative h-64 bg-charcoal-900 sm:h-80">
         <SmartImage
@@ -270,6 +305,7 @@ export const ShopProfilePage: React.FC = () => {
               <option value="Casual">Casual</option>
               <option value="Western">Western</option>
               <option value="Sports">Sports</option>
+              <option value="Swimwear">Swimwear &amp; Bikinis</option>
               <option value="Footwear">Footwear</option>
               <option value="Accessories">Accessories</option>
             </select>

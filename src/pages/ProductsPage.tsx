@@ -12,10 +12,11 @@ const CATEGORIES: ClothingCategory[] = [
   'Casual',
   'Western',
   'Sports',
+  'Swimwear',
   'Footwear',
   'Accessories',
 ];
-const ALL_SIZES = ['S', 'M', 'L', 'XL', 'XXL', 'Free Size', '6', '7', '8', '9', '10', '4-5Y', '6-7Y', '8-9Y'];
+const ALL_SIZES = ['XS', 'S', 'M', 'L', 'XL', 'XXL', 'Free Size', '6', '7', '8', '9', '10', '4-5Y', '6-7Y', '8-9Y'];
 
 export const ProductsPage: React.FC = () => {
   const [searchParams, setSearchParams] = useSearchParams();
